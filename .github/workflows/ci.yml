@@ -23,15 +23,15 @@ jobs:
             
             - name: Install Packages
               run: npm install --legacy-peer-deps 
-              working-directory: frontend
+              working-directory: frontend  #working dir ki jaga hum direct --prefix frontend/ bhi use kar sakte hai, but working-directory is more readable
 
             - name: Run Linter
               run: npm run lint   #lint kaha se aya? developer ne package.json me script define kiya hoa, jo eslint ko run karega
-              #working-directory: devboard/frontend
+              working-directory: frontend
 
             - name: Run Test
               run: npm test #test kaha se aya? developer ne package.json me script define kiya hoa, jo jest ko run karega
-              #working-directory: devboard/frontend
+              working-directory: frontend
 
             #- push
             
