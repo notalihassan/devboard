@@ -23,7 +23,7 @@ jobs:
             
             - name: Install Packages
               run: npm ci #clean install, faster than npm install 
-              #working-directory: devboard/frontend
+              working-directory: frontend
 
             - name: Run Linter
               run: npm run lint   #lint kaha se aya? developer ne package.json me script define kiya hoa, jo eslint ko run karega
