@@ -43,16 +43,49 @@ jobs:
             - name: Docker Build and Push
               uses: docker/build-push-action@v6
               with:
-                context: ./frontend
+                context: ./frontend  #dockerhub ki requirment ha ka file ka name Dockrfile hona chahiye, so we have to give the context as frontend folder. forentend k under Dockerfile ha.
                 push: true
                 tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
             
-    # backend:
-    #     steps:
-    #         - lint
-    #         - build
-    #         - test
-    #         - push
+    backend:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Set up GoLang    
+              uses: actions/setup-go@v6
+              with:
+                go-version: '1.23'
+                go-version-file: 'go.mod'
+                cache-dependency-path: 'go.sum'
+            
+                #linting
+            - name: Run Go Formatter   
+              run: go fmt 
+              working-directory: backend
+
+            - name: Run Go Vetter
+              run: go vet
+              working-directory: backend
+
+            - name: Run Test
+              run: go test 
+              working-directory: backend
+
+            #- push
+            - name: Docker Setup [login]
+              uses: docker/login-action@v3
+              with:
+                username: ${{ vars.DOCKERHUB_USERNAME }}
+                password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+            - name: Docker Build and Push
+              uses: docker/build-push-action@v6
+              with:
+                context: ./backend  #dockerhub ki requirment ha ka file ka name Dockrfile hona chahiye, so we have to give the context as backend folder. 
+                tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend:latest
+            
 
 
 
